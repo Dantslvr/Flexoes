@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Flexões do dia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Flexões">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1030" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1030);--ink:light-dark(#2a1445,#fff4e6);--soft:light-dark(#f1eaf8,#33204f);--hot:#ff6b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+.in{max-width:760px;margin:auto;padding-inline:20px}
+h1,h2,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;padding-block:20px 16px}
+h1{font-size:32px;line-height:1.05;font-weight:800}
+#date{margin-top:6px}
+#total{font-size:60px;font-weight:800;line-height:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
+#total small{font-size:22px;font-weight:600}
+#back{min-height:44px;padding:0 16px;border-radius:22px;background:var(--soft);font-weight:600;margin-bottom:14px}
+#msg{padding-bottom:12px;font-weight:600}
+[hidden]{display:none!important}
+</style>
+<header class="in"><div class="top"><div><h1>Flexões do dia</h1><p id="date"></p></div>
+<p id="total" aria-live="polite">0<small>/45</small></p></div>
+<button id="back" hidden>Voltar para hoje</button>
+<p id="msg" role="status">Carregando suas marcações…</p></header>
+<style>
+.set{display:block;width:100%;height:clamp(128px,20vh,180px);position:relative;overflow:hidden;text-align:left;padding:0}
+.set svg{position:absolute;inset:0;width:100%;height:100%}
+.set .in{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.set b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.set span{font-size:17px}
+.tick{flex:none;width:68px;height:68px;border-radius:50%;border:4px solid currentColor;display:grid;place-items:center}
+.tick svg{position:static;width:38px;height:38px;opacity:0;transform:scale(.4);transition:.2s}
+.set[aria-pressed=true] .tick{background:#fff;border-color:#fff;color:#2a1445}
+.set[aria-pressed=true] .tick svg{opacity:1;transform:none}
+#manha{background:#ffc65c;color:#2a1445}#meio{background:#ff6b4a;color:#2a1445}#noite{background:#3b1f6b;color:#fff}
+</style>
+<main id="sets">
+<button class="set" id="manha" aria-pressed="false" disabled><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="225" cy="132" r="62" fill="#ffdf94"/><circle cx="225" cy="132" r="42" fill="#fff3cf"/><path d="M0 128Q110 92 220 122T400 108V150H0Z" fill="#f5a640"/></svg><div class="in"><div><b>Manhã</b><span></span></div><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg></div></div></button>
+<button class="set" id="meio" aria-pressed="false" disabled><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="225" cy="52" r="74" fill="#ff8663"/><circle cx="225" cy="52" r="48" fill="#ffc65c"/></svg><div class="in"><div><b>Meio-dia</b><span></span></div><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg></div></div></button>
+<button class="set" id="noite" aria-pressed="false" disabled><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M238 24a42 42 0 1 0 32 66a36 36 0 0 1-32-66Z" fill="#ffe9b8"/><g fill="#fff"><circle cx="165" cy="34" r="2.5"/><circle cx="292" cy="40" r="2"/><circle cx="182" cy="92" r="2"/><circle cx="276" cy="112" r="2.5"/></g><path d="M0 134Q120 108 230 132T400 122V150H0Z" fill="#2a1445"/></svg><div class="in"><div><b>Noite</b><span></span></div><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg></div></div></button>
+</main>
+<style>
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-block:26px}
+.stats strong{display:block;font-size:44px;line-height:1;font-weight:800}
+.mh{display:flex;justify-content:space-between;align-items:center}
+h2{font-size:22px}.mh button{width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:22px}.mh button:disabled{opacity:.35}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding-block:12px 36px;text-align:center}
+#cal i{font-style:normal;font-size:14px}
+#cal button{height:46px;padding:0;border-radius:12px;background:var(--soft);font-weight:600}
+#cal button:disabled{opacity:.4}
+#cal .n1{background:#ffc65c;color:#2a1445}#cal .n2{background:#ff6b4a;color:#2a1445}#cal .n3{background:#3b1f6b;color:#fff}
+#cal .sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+:root[data-theme=dark] #cal .n3{background:#8b5fd6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #cal .n3{background:#8b5fd6}}
+</style>
+<section class="in"><div class="stats"><p><strong id="streak">0</strong>dias completos seguidos</p><p><strong id="sum">0</strong>flexões no mês</p></div>
+<div class="mh"><button id="prev" aria-label="Mês anterior">‹</button><h2 id="mon"></h2><button id="next" aria-label="Próximo mês">›</button></div>
+<div id="cal"></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),K=['manha','meio','noite'],REPS=15;
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const at=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const STORE='flexoes-v1';
+let days={},ready=false,today=key(new Date()),sel=today,view=at(today);view.setDate(1);
+const n=k=>K.filter(x=>days[k]&&days[k][x]).length;
+function draw(){
+  $('date').textContent=cap(at(sel).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));
+  $('back').hidden=sel===today;
+  $('total').firstChild.data=n(sel)*REPS;
+  for(const k of K){const b=$(k),t=days[sel]&&days[sel][k];
+    b.disabled=!ready;b.setAttribute('aria-pressed',!!t);
+    const h=typeof t==='number'&&key(new Date(t))===sel?' às '+new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+    b.querySelector('span').textContent=t?'Feito'+h:'15 flexões';}
+  const c=at(today);let s=0;if(n(today)<3)c.setDate(c.getDate()-1);
+  while(n(key(c))===3){s++;c.setDate(c.getDate()-1)}
+  $('streak').textContent=s;
+  const y=view.getFullYear(),m=view.getMonth(),last=new Date(y,m+1,0).getDate();
+  $('mon').textContent=cap(view.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}));
+  $('next').disabled=key(new Date(y,m+1,1))>today;
+  let sum=0,h=['D','S','T','Q','Q','S','S'].map(x=>'<i>'+x+'</i>').join('')+'<i></i>'.repeat(view.getDay());
+  for(let d=1;d<=last;d++){const k=key(new Date(y,m,d)),q=n(k);sum+=q*REPS;
+    h+=`<button data-k="${k}" class="n${q}${k===sel?' sel':''}" ${k>today?'disabled':''} aria-label="Dia ${d}, ${q*REPS} flexões">${d}</button>`}
+  $('cal').innerHTML=h;$('sum').textContent=sum;
+}
+function say(t){$('msg').textContent=t;$('msg').hidden=!t}
+$('sets').onclick=e=>{const b=e.target.closest('.set');if(!b||!ready)return;
+  const old=days[sel],v={date:sel};
+  for(const k of K)v[k]=old&&old[k]||null;
+  v[b.id]=v[b.id]?null:Date.now();
+  days[sel]=v;
+  try{localStorage.setItem(STORE,JSON.stringify(days));say('')}
+  catch(x){days[sel]=old;say('Não consegui salvar neste aparelho.')}
+  draw()};
+$('cal').onclick=e=>{const k=e.target.dataset.k;if(!k)return;sel=k;draw();scrollTo({top:0})};
+$('back').onclick=()=>{sel=today;view=at(today);view.setDate(1);draw()};
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};
+$('next').onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
+function roll(){const t=key(new Date());if(t===today)return;if(sel===today){sel=t;view=at(t);view.setDate(1)}today=t;draw()}
+setInterval(roll,30000);document.addEventListener('visibilitychange',roll);
+try{days=JSON.parse(localStorage.getItem(STORE))||{};ready=true;say('')}
+catch(x){say('Não consegui abrir as marcações salvas neste aparelho.')}
+draw();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
